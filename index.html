@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+    font-family: sans-serif;
+  }
+
+  /* The Fan Graphic */
+  .fan {
+    width: 150px;
+    height: 150px;
+    background: conic-gradient(
+      #333 0deg 45deg, 
+      #eee 45deg 90deg, 
+      #333 90deg 135deg, 
+      #eee 135deg 180deg,
+      #333 180deg 225deg,
+      #eee 225deg 270deg,
+      #333 270deg 315deg,
+      #eee 315deg 360deg
+    );
+    border-radius: 50%;
+    border: 5px solid #555;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
+  }
+
+  /* Animation Class */
+  .spinning {
+    animation: rotate-fan 0.4s linear infinite;
+  }
+
+  @keyframes rotate-fan {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Button Styling */
+  button {
+    padding: 10px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    transition: background 0.3s;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+  <div id="fanCircle" class="fan"></div>
+  <button id="toggleBtn">Switch ON</button>
+
+  <script>
+    const fan = document.getElementById('fanCircle');
+    const btn = document.getElementById('toggleBtn');
+
+    btn.onclick = function() {
+      // Toggle the spinning animation
+      fan.classList.toggle('spinning');
+
+      // Update the button text
+      if (fan.classList.contains('spinning')) {
+        btn.textContent = "Switch OFF";
+        btn.style.backgroundColor = "#dc3545"; // Red for OFF
+      } else {
+        btn.textContent = "Switch ON";
+        btn.style.backgroundColor = "#28a745"; // Green for ON
+      }
+    };
+  </script>
+
+</body>
+</html>
+
